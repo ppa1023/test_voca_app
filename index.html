@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0b14">
+  <meta name="description" content="영어 단어를 매일 학습하고 퀴즈와 오답 복습으로 오래 기억하는 단어 암기 앱">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Voca Night — 영어 단어 학습</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Voca Night 홈">
+        <span class="brand-mark">V</span>
+        <span><strong>VOCA NIGHT</strong><small>오늘의 단어를 내 것으로</small></span>
+      </a>
+      <div class="top-actions">
+        <button id="installBtn" class="install-btn hidden" type="button">앱 설치</button>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="설정">⚙</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section id="homeView" class="view active">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR DAILY VOCABULARY</p>
+            <h1>오늘도 한 단어씩,<br><span class="accent-text">확실하게 기억하기.</span></h1>
+            <p class="subcopy">무리한 양보다 꾸준한 복습이 더 중요해요.</p>
+          </div>
+          <div class="orb" aria-hidden="true"><span>✦</span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card progress-card">
+            <div class="stat-head"><span>오늘 신규 학습</span><span class="tiny-pill" id="goalLabel">목표 20개</span></div>
+            <div class="progress-line"><strong id="todayCount">0</strong><span id="todayGoal">/ 20개</span></div>
+            <div class="progress-track"><div id="goalProgress" class="progress-fill"></div></div>
+            <p id="goalMessage" class="muted small">오늘의 첫 단어를 시작해 볼까요?</p>
+          </article>
+          <article class="stat-card compact-stat">
+            <span class="stat-icon">📚</span><span class="stat-caption">전체 단어</span><strong id="totalWords">20</strong><small>기본 단어장</small>
+          </article>
+          <article class="stat-card compact-stat">
+            <span class="stat-icon">🔁</span><span class="stat-caption">복습 예정</span><strong id="dueCount">0</strong><small>오늘 다시 볼 단어</small>
+          </article>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">START LEARNING</p><h2>무엇을 공부할까요?</h2></div></div>
+        <div class="action-grid">
+          <button class="action-card primary-action" data-go="learn" type="button"><span class="action-icon">✦</span><span><strong>새 단어 학습</strong><small>영어 단어와 뜻 익히기</small></span><b>→</b></button>
+          <button class="action-card" data-go="quiz" type="button"><span class="action-icon">✓</span><span><strong>영어 단어 퀴즈</strong><small>영어를 보고 한국어 뜻 고르기</small></span><b>→</b></button>
+          <button class="action-card" data-go="review" type="button"><span class="action-icon">↻</span><span><strong>오늘의 복습</strong><small>잊기 전에 다시 확인하기</small></span><b>→</b></button>
+          <button class="action-card" data-go="wrong" type="button"><span class="action-icon">✎</span><span><strong>오답 노트</strong><small>틀렸던 단어 모아 보기</small></span><b>→</b></button>
+        </div>
+
+        <div class="section-heading lower-heading"><div><p class="eyebrow">YOUR ROUTINE</p><h2>오늘의 학습 현황</h2></div><button class="text-btn" data-go="words" type="button">단어장 보기 →</button></div>
+        <div class="routine-card">
+          <div class="routine-item"><span class="routine-dot purple"></span><span>새 단어 학습</span><strong id="routineNew">0개</strong></div>
+          <div class="routine-item"><span class="routine-dot lilac"></span><span>복습 완료</span><strong id="routineReview">0개</strong></div>
+          <div class="routine-item"><span class="routine-dot pink"></span><span>퀴즈 정답</span><strong id="routineQuiz">0개</strong></div>
+        </div>
+      </section>
+
+      <section id="learnView" class="view">
+        <div class="view-heading"><button class="back-btn" data-go="home" type="button">← 홈</button><p class="eyebrow">NEW WORDS</p><h1>새 단어 학습</h1><p class="subcopy">영어 단어를 먼저 보고 뜻을 떠올려 보세요.</p></div>
+        <div id="learnEmpty" class="empty-state hidden"><span>🎉</span><h2>오늘 목표를 달성했어요!</h2><p>새 단어를 모두 학습했어요. 복습이나 퀴즈로 기억을 확인해 보세요.</p><button class="primary-btn" data-go="review" type="button">복습하러 가기</button></div>
+        <div id="learnPanel" class="study-panel">
+          <div class="study-meta"><span class="tiny-pill" id="learnProgress">1 / 20</span><span class="muted small">기초 단어 · 영어 → 한국어</span></div>
+          <div class="word-card">
+            <span class="word-label">WORD</span>
+            <div id="learnWord" class="big-word">achieve</div>
+            <div id="learnPronunciation" class="pronunciation">/əˈtʃiːv/</div>
+            <button class="speak-btn" type="button" data-speak-target="learnWord" aria-label="영어 발음 듣기">🔊 발음 듣기</button>
+            <button id="revealBtn" class="reveal-btn" type="button">뜻 확인하기 <span>↓</span></button>
+            <div id="learnMeaning" class="meaning hidden">성취하다, 달성하다</div>
+          </div>
+          <div id="learnControls" class="study-controls hidden">
+            <button id="againBtn" class="secondary-btn" type="button">아직 어려워요</button>
+            <button id="knowBtn" class="primary-btn" type="button">알겠어요 ✓</button>
+          </div>
+          <p class="helper-text">모르는 단어는 오답 노트에 남겨 두고 다시 만날 수 있어요.</p>
+        </div>
+      </section>
+
+      <section id="quizView" class="view">
+        <div class="view-heading"><button class="back-btn" data-go="home" type="button">← 홈</button><p class="eyebrow">QUICK QUIZ</p><h1>영어 단어 퀴즈</h1><p class="subcopy">영어 단어에 맞는 한국어 뜻을 선택하세요.</p></div>
+        <div id="quizPanel" class="quiz-panel">
+          <div class="study-meta"><span class="tiny-pill" id="quizProgress">1번 문제</span><span class="muted small" id="quizScore">정답 0개</span></div>
+          <div class="quiz-question"><span class="word-label">WHAT DOES IT MEAN?</span><h2 id="quizWord" class="big-word">achieve</h2><button class="speak-btn" type="button" data-speak-target="quizWord" aria-label="영어 발음 듣기">🔊 발음 듣기</button></div>
+          <div id="quizChoices" class="choice-list"></div>
+          <p id="quizFeedback" class="quiz-feedback" aria-live="polite">가장 알맞은 뜻을 골라 보세요.</p>
+          <button id="nextQuizBtn" class="primary-btn full-btn hidden" type="button">다음 문제 →</button>
+        </div>
+        <div id="quizDone" class="result-panel hidden"><span class="result-icon">🏆</span><p class="eyebrow">QUIZ COMPLETE</p><h2>퀴즈 완료!</h2><strong id="finalScore">0 / 10</strong><p id="finalMessage" class="muted">잘했어요. 틀린 단어는 오답 노트에서 다시 확인해 보세요.</p><button id="retryQuizBtn" class="primary-btn" type="button">다시 도전하기</button></div>
+      </section>
+
+      <section id="reviewView" class="view">
+        <div class="view-heading"><button class="back-btn" data-go="home" type="button">← 홈</button><p class="eyebrow">SPACED REVIEW</p><h1>오늘의 복습</h1><p class="subcopy">학습한 단어를 간격을 두고 다시 확인해요.</p></div>
+        <div id="reviewPanel" class="study-panel">
+          <div id="reviewEmpty" class="empty-state"><span>🌙</span><h2>복습할 단어가 없어요</h2><p>새 단어를 먼저 공부하면 복습 일정이 자동으로 만들어져요.</p><button class="primary-btn" data-go="learn" type="button">새 단어 학습</button></div>
+          <div id="reviewCardArea" class="hidden">
+            <div class="study-meta"><span class="tiny-pill" id="reviewProgress">1 / 1</span><span class="muted small">복습 카드</span></div>
+            <div class="word-card"><span class="word-label">REVIEW</span><div id="reviewWord" class="big-word">achieve</div><div id="reviewPronunciation" class="pronunciation"></div><button class="speak-btn" type="button" data-speak-target="reviewWord" aria-label="영어 발음 듣기">🔊 발음 듣기</button><button id="reviewRevealBtn" class="reveal-btn" type="button">뜻 확인하기 ↓</button><div id="reviewMeaning" class="meaning hidden">성취하다</div></div>
+            <div id="reviewControls" class="study-controls hidden"><button id="reviewAgainBtn" class="secondary-btn" type="button">다시 복습</button><button id="reviewKnowBtn" class="primary-btn" type="button">기억했어요 ✓</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="wrongView" class="view">
+        <div class="view-heading"><button class="back-btn" data-go="home" type="button">← 홈</button><p class="eyebrow">MISTAKE NOTEBOOK</p><h1>오답 노트</h1><p class="subcopy">퀴즈에서 틀리거나 어렵다고 표시한 단어예요.</p></div>
+        <div class="list-toolbar"><span id="wrongCount" class="muted small">0개의 단어</span><div><button id="wrongQuizBtn" class="text-btn" type="button">오답으로 퀴즈</button><button id="clearWrongBtn" class="text-btn" type="button">초기화</button></div></div>
+        <div id="wrongList" class="word-list"></div>
+        <div id="wrongEmpty" class="empty-state"><span>✨</span><h2>아직 오답이 없어요</h2><p>퀴즈에서 헷갈린 단어는 여기에 자동으로 모여요.</p></div>
+      </section>
+
+      <section id="wordsView" class="view">
+        <div class="view-heading"><button class="back-btn" data-go="home" type="button">← 홈</button><p class="eyebrow">WORD LIBRARY</p><h1>기본 단어장</h1><p class="subcopy">처음에는 자주 쓰이는 기초 단어부터 시작해요.</p></div>
+        <div class="word-tools"><input id="wordSearch" type="search" placeholder="영어 단어 또는 뜻 검색" aria-label="단어 검색"><select id="levelFilter" aria-label="단어 수준"><option value="all">전체 수준</option><option value="기초">기초</option></select></div>
+        <div id="wordList" class="word-list"></div>
+      </section>
+
+      <section id="settingsView" class="view">
+        <div class="view-heading"><button class="back-btn" data-go="home" type="button">← 홈</button><p class="eyebrow">PERSONAL SETTINGS</p><h1>학습 설정</h1><p class="subcopy">내 생활에 맞게 목표를 정해 보세요.</p></div>
+        <div class="settings-card">
+          <label for="goalInput">하루 신규 단어 목표</label>
+          <p class="muted small">하루에 새롭게 외울 단어 수를 직접 설정할 수 있어요.</p>
+          <div class="goal-input-row"><input id="goalInput" type="number" min="1" max="200" value="20"><span>개 / 하루</span></div>
+          <div class="quick-goals"><button data-goal="10" type="button">10개</button><button data-goal="20" type="button">20개</button><button data-goal="30" type="button">30개</button><button data-goal="50" type="button">50개</button></div>
+          <button id="saveSettingsBtn" class="primary-btn full-btn" type="button">목표 저장</button>
+          <p id="settingsMessage" class="success-message" aria-live="polite"></p>
+        </div>
+        <div class="settings-card info-card"><h3>앱과 데이터 안내</h3><p>현재 버전은 로그인 없이 사용하며, 학습 기록은 사용 중인 기기의 브라우저에 저장돼요. 친구와 기록이 자동으로 공유되지는 않아요.</p><p>앱을 삭제하거나 브라우저 데이터를 지우면 기록이 사라질 수 있으니 주의해 주세요.</p><button id="resetDataBtn" class="danger-btn" type="button">이 기기의 학습 기록 초기화</button></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="주요 메뉴">
+      <button class="nav-item active" data-go="home" type="button"><span>⌂</span><small>홈</small></button>
+      <button class="nav-item" data-go="learn" type="button"><span>✦</span><small>학습</small></button>
+      <button class="nav-item" data-go="quiz" type="button"><span>✓</span><small>퀴즈</small></button>
+      <button class="nav-item" data-go="review" type="button"><span>↻</span><small>복습</small></button>
+      <button class="nav-item" data-go="words" type="button"><span>▤</span><small>단어장</small></button>
+    </nav>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

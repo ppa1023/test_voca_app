@@ -114,6 +114,7 @@ function navigate(view){
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.go===view));
   if(view==='home')renderHome();
   if(view==='learn')startLearn();
+  if(view==='quiz')buildQuiz();
   if(view==='review')startReview();
   if(view==='wrong')renderWrong();
   if(view==='words')renderWords();
@@ -185,7 +186,19 @@ function buildQuiz(sourceWords=state.words){
   if(!pool.length || state.words.length<4){showToast('퀴즈를 만들 단어가 더 필요해요.');return;}
   quizSourceWords=pool;
   const source=shuffle(pool).slice(0,Math.min(10,pool.length));
-  quizQuestions=source.map(w=>({word:w,choices:shuffle([w,...shuffle(state.words.filter(x=>x.id!==w.id)).slice(0,3)])}));
+  quizQuestions=source.map(w=>{
+    const usedMeanings=new Set([w.ko.trim()]);
+    const distractors=shuffle(state.words.filter(x=>x.id!==w.id && !usedMeanings.has(x.ko.trim())));
+    const choices=[w];
+    for(const candidate of distractors){
+      const meaning=candidate.ko.trim();
+      if(usedMeanings.has(meaning))continue;
+      usedMeanings.add(meaning);
+      choices.push(candidate);
+      if(choices.length===4)break;
+    }
+    return {word:w,choices:shuffle(choices)};
+  });
   quizIndex=0;quizCorrect=0;quizAnswered=false;
   document.getElementById('quizPanel').classList.remove('hidden');
   document.getElementById('quizDone').classList.add('hidden');
